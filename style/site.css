@@ -16,7 +16,7 @@ body{font-synthesis:none;margin:0;background:var(--desk);color:var(--ink);font-f
 .skip:focus{left:8px;top:8px}
 
 .page{position:relative;overflow:hidden;padding:30px 12px 124px;min-height:100vh;background:var(--desk)}
-.sheet{position:relative;z-index:2;max-width:980px;margin:0 auto;background:var(--paper) url(deko/paper.png);padding:48px clamp(20px,5.5vw,58px) 40px;
+.sheet{position:relative;z-index:2;max-width:980px;margin:0 auto;background:var(--paper) url(deko/paper.webp);padding:48px clamp(20px,5.5vw,58px) 40px;
   box-shadow:0 1px 1px var(--shadow),0 2px 5px rgba(40,50,60,.10),0 24px 40px -18px var(--shadow)}
 .tape{position:absolute;z-index:4;height:auto;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(40,50,60,.28))}
 
