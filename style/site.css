@@ -323,7 +323,7 @@ dialog.lb[open]{display:flex;align-items:center;justify-content:center}
 .ytm a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:999px}
 .ytm img{width:44px;height:44px;border-radius:50%;flex:none}
 .ytm span{display:flex;flex-direction:column;line-height:1.2}
-.ytm b{font-size:15.5px;font-weight:800}.ytm small{font-size:13px;font-weight:700;color:#b3261e}
+.ytm b{font-size:15.5px;font-weight:800}.ytm small{font-size:13px;font-weight:700;color:var(--link)}
 /* Eisbär: Video-Hinweis */
 .vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;margin:1.4rem 0 1.8rem;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #d8dde0;box-shadow:0 2px 8px var(--shadow);transition:transform .15s ease,border-color .15s ease}
 .vid:hover,.vid:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
