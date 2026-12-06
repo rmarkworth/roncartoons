@@ -317,13 +317,18 @@ dialog.lb[open]{display:flex;align-items:center;justify-content:center}
 }
 .foot{align-items:center}
 /* Links-Seite: Kanäle als schmale Zeile */
-.ytm{display:flex;flex-wrap:wrap;gap:12px 14px;list-style:none;margin:.7rem 0 0;padding:0}
-.ytm a{display:flex;align-items:center;gap:10px;min-height:44px;padding:5px 16px 5px 5px;border:1.5px solid #d8dde0;border-radius:999px;background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s ease}
-.ytm a:hover,.ytm a:focus-visible{border-color:var(--ink)}
-.ytm a:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:999px}
-.ytm img{width:44px;height:44px;border-radius:50%;flex:none}
-.ytm span{display:flex;flex-direction:column;line-height:1.2}
-.ytm b{font-size:15.5px;font-weight:800}.ytm small{font-size:13px;font-weight:700;color:var(--link)}
+.wbl{list-style:none;margin:.9rem 0 2rem;padding:0;display:grid;gap:22px}
+.wb{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #d8dde0;box-shadow:0 2px 8px var(--shadow);transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.wb:hover,.wb:focus-visible{border-color:var(--ink);transform:translateY(-3px);box-shadow:0 8px 18px var(--shadow)}
+.wb:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wb-b{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;box-shadow:none}
+.wb-t{display:flex;align-items:center;gap:14px;padding:10px 18px 12px}
+.wb-a{flex:none;width:56px;height:56px;border-radius:50%;margin-top:-30px;box-shadow:0 0 0 3px #fff,0 1px 6px var(--shadow)}
+.wb-n{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.wb-n b{font-size:19px;font-weight:800}.wb-n small{font-size:14.5px;color:var(--muted)}
+.wb-go{flex:none;padding:6px 14px;border-radius:999px;border:1.5px solid #d8dde0;font-size:14.5px;font-weight:800;color:var(--link);white-space:nowrap}
+.wb:hover .wb-go,.wb:focus-visible .wb-go{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:620px){.wb-t{flex-wrap:wrap;gap:8px 12px;padding:8px 14px 14px}.wb-a{width:52px;height:52px}.wb-n{flex:1 1 calc(100% - 70px)}.wb-n b{font-size:17.5px}.wb-go{margin-left:64px}}
 /* Eisbär: Video-Hinweis */
 .vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;margin:1.4rem 0 1.8rem;text-decoration:none;color:var(--ink);background:#fff;border:1.5px solid #d8dde0;box-shadow:0 2px 8px var(--shadow);transition:transform .15s ease,border-color .15s ease}
 .vid:hover,.vid:focus-visible{border-color:var(--ink);transform:translateY(-2px)}
@@ -339,4 +344,5 @@ dialog.lb[open]{display:flex;align-items:center;justify-content:center}
 .vid:hover .ytc-go svg rect,.vid:focus-visible .ytc-go svg rect{fill:#fff}
 .vid:hover .ytc-go svg path,.vid:focus-visible .ytc-go svg path{fill:#b3261e}
 @media(max-width:620px){.vid{grid-template-columns:1fr}.vid-t{padding:12px 14px 14px}}
+.vid-h{margin-top:2.4rem}
 .vid-note{font-size:15.5px;line-height:1.6;color:var(--muted);margin:-.6rem 0 2rem}
