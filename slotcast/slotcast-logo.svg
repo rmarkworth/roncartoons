@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t"><title id="t">Slotcast</title>
+<rect width="512" height="512" rx="112" fill="#2f6f8f"/>
+<circle cx="226" cy="290" r="124" fill="none" stroke="#fff" stroke-width="30"/>
+<polygon points="198,240 198,340 286,290" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+<path d="M302.9 125.1A182 182 0 0 1 401.8 242.9" fill="none" stroke="#ffd166" stroke-width="26" stroke-linecap="round"/>
+<path d="M324.0 79.7A232 232 0 0 1 450.1 230.0" fill="none" stroke="#ffd166" stroke-width="26" stroke-linecap="round"/>
+</svg>
