@@ -68,7 +68,7 @@ a{color:var(--link)}
 .cards a{display:block;text-decoration:none;color:var(--ink);padding:14px 16px;border:1.5px solid #d8dde0;background:#fff}
 .cards a:hover{border-color:var(--ink)}
 .cards b{display:block;font-size:18px}.cards span{font-size:15px;color:var(--muted)}
-.gallery{display:flex;flex-wrap:wrap;gap:26px 20px;justify-content:center;align-items:flex-start;margin:18px 0 0}
+.gallery{display:flex;flex-wrap:wrap;gap:34px 20px;justify-content:center;align-items:flex-start;margin:18px 0 0}
 .gallery figure{margin:0;max-width:100%}
 .gallery img,figure img{display:block;max-width:100%;height:auto;box-shadow:0 2px 8px var(--shadow);background:#fff}
 .gallery.tight{gap:14px}
@@ -355,3 +355,17 @@ dialog.lb[open]{display:flex;align-items:center;justify-content:center}
 @media(max-width:620px){.vid{grid-template-columns:1fr}.vid-t{padding:12px 14px 14px}}
 .vid-h{margin-top:2.4rem}
 .vid-note{font-size:15.5px;line-height:1.6;color:var(--muted);margin:-.6rem 0 2rem}
+/* Klebestreifen auf gerahmten Bildern (nicht: body.no-tape) */
+:is(.gallery,.pair)>figure:not(.free,.shot){position:relative;transform:rotate(var(--rot,0deg))}
+:is(.gallery,.pair)>figure:not(.free,.shot)::before{content:"";position:absolute;z-index:2;top:-20px;left:calc(50% + var(--tx,0px));width:92px;height:30px;margin-left:-46px;background:var(--tp) center/100% 100% no-repeat;transform:rotate(var(--tr,-3deg));filter:drop-shadow(0 1px 2px rgba(40,50,60,.22));pointer-events:none}
+:is(.gallery,.pair)>figure:nth-child(6n+1){--rot:-.6deg;--tp:url(deko/tape_sky_2.webp);--tr:-4deg;--tx:-14px}
+:is(.gallery,.pair)>figure:nth-child(6n+2){--rot:.5deg;--tp:url(deko/tape_peach_2.webp);--tr:3deg;--tx:10px}
+:is(.gallery,.pair)>figure:nth-child(6n+3){--rot:-.4deg;--tp:url(deko/tape_mint_2.webp);--tr:-2deg;--tx:-6px}
+:is(.gallery,.pair)>figure:nth-child(6n+4){--rot:.6deg;--tp:url(deko/tape_yellow_2.webp);--tr:4deg;--tx:12px}
+:is(.gallery,.pair)>figure:nth-child(6n+5){--rot:-.5deg;--tp:url(deko/tape_lilac_2.webp);--tr:-3deg;--tx:-10px}
+:is(.gallery,.pair)>figure:nth-child(6n){--rot:.4deg;--tp:url(deko/tape_rose_2.webp);--tr:2deg;--tx:6px}
+.pair:nth-of-type(3n+2)>figure:nth-child(1){--tp:url(deko/tape_mint_2.webp)}.pair:nth-of-type(3n+2)>figure:nth-child(2){--tp:url(deko/tape_yellow_2.webp)}
+.pair:nth-of-type(3n)>figure:nth-child(1){--tp:url(deko/tape_lilac_2.webp)}.pair:nth-of-type(3n)>figure:nth-child(2){--tp:url(deko/tape_rose_2.webp)}
+.no-tape :is(.gallery,.pair)>figure{transform:none}
+.no-tape :is(.gallery,.pair)>figure::before{content:none}
+@media(max-width:620px){:is(.gallery,.pair)>figure:not(.free,.shot)::before{width:70px;height:22px;margin-left:-35px;top:-17px}}
