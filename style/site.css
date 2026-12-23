@@ -414,3 +414,7 @@ h1.or-logo{margin:0 0 1rem}
 .or-card span span{display:block;font-size:15px;line-height:1.5;color:#d9deee}
 .or-card b{display:inline-block;margin-top:12px;color:#ffb04d}
 @media(max-width:700px){.or-card{grid-template-columns:minmax(0,1fr)}.or-card>span{padding:14px 16px 16px}}
+
+/* Untermenü „Info“ mit sechs Punkten: auf dem Handy in einer Zeile, Slotcast entfällt dort */
+.ytc:nth-child(4){--tp:url(deko/tape_yellow_1.webp)}.ytc:nth-child(4)::before{transform:rotate(1.5deg)}
+@media(max-width:620px){.sub.c-blue a.opt{display:none}.sub.c-blue .sr-row{gap:1px}.sub.c-blue a{padding-left:7px;padding-right:7px;font-size:13.5px}}
