@@ -376,6 +376,7 @@ h1.or-logo{margin:0 0 1rem}
 .gallery.or-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;align-items:start;margin:1.4rem 0 1.8rem}
 .gallery.or-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gallery.or-one{grid-template-columns:minmax(0,1fr)}
+.gallery.or-big{grid-template-columns:minmax(0,640px);justify-content:center}/* Originale von 1996 doppelt so groß */
 .gallery.or-one>figure{--rot:-.3deg}
 .or-shots img{width:100%;background:#000}
 .gallery.or-shots>figure:nth-child(n){--tx:-47%;--tr:-38deg}/* Klebestreifen auf die Ecke, frei von Punktestand */
