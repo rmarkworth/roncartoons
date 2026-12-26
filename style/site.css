@@ -373,7 +373,7 @@ dialog.lb[open]{display:flex;align-items:center;justify-content:center}
 /* ===== Outrage (Spielseite und Karte auf der Startseite) ===== */
 h1.or-logo{margin:0 0 1rem}
 .or-logo img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
-.gallery.or-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;align-items:start;margin:1.4rem 0 1.8rem}
+.gallery.or-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;align-items:start;margin:2.3rem 0 1.8rem}
 .gallery.or-three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gallery.or-one{grid-template-columns:minmax(0,1fr)}
 .gallery.or-big{grid-template-columns:minmax(0,640px);justify-content:center}/* Originale von 1996 doppelt so groß */
