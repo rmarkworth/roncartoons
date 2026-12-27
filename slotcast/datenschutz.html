@@ -70,19 +70,14 @@
           erlaubst. Slotcast fordert nur Zugriffe an, die für eine Funktion nötig sind:
         </p>
         <ul>
-          <li><b>YouTube-Videos hochladen</b> (<code>youtube.upload</code>): Videos und Shorts samt
-            Titel, Beschreibung, Tags und Veröffentlichungszeit auf deinen Kanal hochladen.</li>
-          <li><b>YouTube-Konto ansehen</b> (<code>youtube.readonly</code>): Name und Kennung deines Kanals sowie
-            Angaben zu deinen Videos lesen, damit Slotcast weiß, auf welchen Kanal es hochlädt, und
-            den Stand der Uploads anzeigen kann.</li>
-          <li><b>YouTube-Statistiken ansehen</b> (<code>yt-analytics.readonly</code>): Statistiken deines
-            Kanals anzeigen (nur wenn du diese Funktion nutzt).</li>
+          <li><b>YouTube-Videos, Bewertungen, Kommentare und Untertitel ansehen, bearbeiten oder löschen</b>
+            (<code>youtube.force-ssl</code>). Das ist die einzige Berechtigung, die Slotcast anfragt. Sie wird
+            gebraucht, um Name und Kennung deines Kanals zu prüfen, Videos samt Titel, Beschreibung, Tags und
+            Veröffentlichungszeit hochzuladen, Vorschaubild und Untertitel zu setzen, Videos in deine Playlists
+            einzutragen und Angaben zu deinen Videos zu lesen und zu korrigieren. Slotcast löscht nichts und
+            liest oder schreibt keine Kommentare oder Bewertungen.</li>
         </ul>
-        <p>
-          Zusätzlich kann Slotcast öffentliche Daten fremder Videos (zum Beispiel Titel, Veröffentlichungsdatum,
-          Aufrufe) über die YouTube Data API abrufen. Dafür ist keine Anmeldung nötig.
-        </p>
-        <h2>4. Speicherung und Weitergabe</h2>
+                <h2>4. Speicherung und Weitergabe</h2>
         <ul>
           <li>Die Zugangsdaten (Token), die Google nach deiner Anmeldung ausstellt, und deine Einstellungen
             liegen in einer Datei auf deinem Rechner. Videodateien liegen dort, wo du sie ablegst.</li>
@@ -94,6 +89,17 @@
           <li>Rechtsgrundlage ist deine Einwilligung bei der Anmeldung bei Google (Art. 6 Abs. 1 lit. a
             DSGVO). Da die Daten bei mir nicht ankommen, verarbeite ich selbst keine personenbezogenen
             Daten der Nutzer.</li>
+        </ul>
+        <h2>Schutz und Speicherdauer</h2>
+        <ul>
+          <li>Die Verbindung zu Google läuft ausschließlich verschlüsselt (HTTPS). Token liegen im
+            Benutzerprofil deines Rechners und sind durch dein Windows-Benutzerkonto geschützt; Slotcast
+            verschlüsselt die Datei nicht zusätzlich. In Protokollen und Ergebnisdateien werden Token
+            unkenntlich gemacht.</li>
+          <li>Token und Angaben zu hochgeladenen Videos (Kennung, Titel, Termin) bleiben gespeichert, bis du
+            sie löschst. Ein Server, auf dem weitere Kopien liegen könnten, existiert nicht.</li>
+          <li>Daten aus Google-APIs werden nicht zum Entwickeln, Verbessern oder Trainieren von KI- oder
+            Machine-Learning-Modellen verwendet.</li>
         </ul>
         <h2>5. Google API Services User Data Policy</h2>
         <p>
@@ -142,12 +148,17 @@
             anyone.
           </p>
           <p>
-            <b>Data and permissions:</b> With your consent, Slotcast may use the following YouTube/Google
-            scopes: <code>youtube.upload</code> (upload videos and set title, description, tags and
-            publish time), <code>youtube.readonly</code> (read your channel's name and ID and your video
-            details to show upload status) and <code>yt-analytics.readonly</code> (show your channel
-            statistics, only if you use that feature). Slotcast can also retrieve public data of other
-            videos with an API key; no sign-in is needed for that.
+            <b>Data and permissions:</b> Slotcast requests a single scope, <code>youtube.force-ssl</code>. It is
+            used to check your channel's name and ID, upload videos with title, description, tags and publish
+            time, set thumbnails and subtitles, add videos to your playlists, and read and correct the details of
+            your own videos. Slotcast deletes nothing and does not read or write comments or ratings.
+          </p>
+          <p>
+            <b>Data protection and retention:</b> All connections to Google use HTTPS. Tokens are stored in your
+            user profile on your computer and are protected by your operating system account; Slotcast does not
+            encrypt the file additionally. Tokens are masked in logs and result files. Tokens and upload records
+            stay on your computer until you delete them. Data received from Google APIs is not used to develop,
+            improve or train AI or machine learning models.
           </p>
           <p>
             <b>Storage and sharing:</b> Tokens and settings are kept in a file on your computer. Data is sent
