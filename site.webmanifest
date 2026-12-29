@@ -1,0 +1,31 @@
+{
+  "name": "roncartoons.de – Cartoons, Comics & Illustrationen",
+  "short_name": "roncartoons",
+  "description": "Cartoons, Comics und Illustrationen von Ronald Markworth aus Berlin.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#f7dcdc",
+  "theme_color": "#f7dcdc",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

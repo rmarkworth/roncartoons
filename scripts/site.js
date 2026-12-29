@@ -35,7 +35,7 @@ function chipFile(c,alt){
 }
 var RAD=Math.PI/180;
 function size(n){return SZ[n]||[400,40]}
-function mk(src,cls){var im=new Image();im.src=BASE+"style/deko/"+src+".webp";im.alt="";im.setAttribute("data-gen","1");im.setAttribute("aria-hidden","true");im.decoding="async";im.className=cls;return im}
+function mk(src,cls,lazy){var sz=size(src),im=new Image();im.src=BASE+"style/deko/"+src+".webp";im.width=sz[0];im.height=sz[1];im.alt="";im.setAttribute("data-gen","1");im.setAttribute("aria-hidden","true");im.decoding="async";if(lazy)im.loading="lazy";im.className=cls;return im}
 /* Strecke (Stiftachse) und Abstand eines Punkts dazu */
 function segDist(px,py,s){
   var vx=s.x2-s.x1,vy=s.y2-s.y1,l=vx*vx+vy*vy,t=l?((px-s.x1)*vx+(py-s.y1)*vy)/l:0;t=Math.max(0,Math.min(1,t));
@@ -44,17 +44,19 @@ function segDist(px,py,s){
 var items,usedD;
 /* Stift: Spitze liegt bei (x,y), Körper läuft in Richtung (-cos a, -sin a) */
 function addPen(it,x,y,a,k,cls){
-  var sz=size(it[0]),L=sz[0]*k,Hh=sz[1]*k;
+  var sz=size(it[0]),L=sz[0]*k,Hh=sz[1]*k,vh=window.innerHeight||900;
   var d=document.createElement("div");d.className="sh"+(cls?" "+cls:"");d.setAttribute("data-gen","1");d.setAttribute("aria-hidden","true");
   d.style.left=x+"px";d.style.top=y+"px";
   var r=document.createElement("div");r.className="rot";r.style.transform="rotate("+a+"deg)";
-  var im=new Image();im.src=BASE+"style/deko/"+it[0]+".webp";im.alt="";im.decoding="async";im.style.width=L+"px";
+  var im=new Image();im.src=BASE+"style/deko/"+it[0]+".webp";im.width=sz[0];im.height=sz[1];im.alt="";im.decoding="async";
+  if(Math.min(y,y-Math.sin(a*RAD)*L)>vh*1.05)im.loading="lazy";
+  im.style.width=L+"px";
   r.appendChild(im);d.appendChild(r);page.appendChild(d);
   var o={n:it[0],k:it[1],c:it[2],x:x,y:y,a:a,L:L,T:Hh,x1:x,y1:y,x2:x-Math.cos(a*RAD)*L,y2:y-Math.sin(a*RAD)*L};
   items.push(o);return o}
 function addChip(n,x,y,rot,k){
-  var sz=size(n),w=sz[0]*k,h=sz[1]*k;
-  var im=mk(n,"chip");im.style.width=w+"px";im.style.left=(x-w/2)+"px";im.style.top=(y-h/2)+"px";im.style.transform="rotate("+rot+"deg)";page.appendChild(im);
+  var sz=size(n),w=sz[0]*k,h=sz[1]*k,vh=window.innerHeight||900;
+  var im=mk(n,"chip",y-h/2>vh*1.05);im.style.width=w+"px";im.style.left=(x-w/2)+"px";im.style.top=(y-h/2)+"px";im.style.transform="rotate("+rot+"deg)";page.appendChild(im);
   items.push({k:"c",x1:x-w/2,y1:y,x2:x+w/2,y2:y,T:h})}
 /* Krümel an der Spitze eines Buntstifts: Farbe = Stiftfarbe, nie über einem Stift, nie bei Copic/Pentel */
 function crumbs(o,box){
@@ -72,12 +74,13 @@ function crumbs(o,box){
       if(q.k==="m"||q.k==="t")return segDist(cx,cy,q)>Math.min(w,h)*0.5+q.T*0.5+110;
       return segDist(cx,cy,q)>lim});
     if(!ok)continue;
-    var im=mk(f,"dust");im.style.width=w+"px";im.style.left=(cx-w/2)+"px";im.style.top=(cy-h/2)+"px";if(nUsed)im.style.transform="scaleX(-1) rotate("+Math.round(between(-25,25))+"deg)";page.appendChild(im);usedD[o.c]=nUsed+1;
+    var vh=window.innerHeight||900;
+    var im=mk(f,"dust",cy-h/2>vh*1.05);im.style.width=w+"px";im.style.left=(cx-w/2)+"px";im.style.top=(cy-h/2)+"px";if(nUsed)im.style.transform="scaleX(-1) rotate("+Math.round(between(-25,25))+"deg)";page.appendChild(im);usedD[o.c]=nUsed+1;
     if(R()<.6){
       var cf=chipFile(o.c,R()<.4),cs=size(cf),cw=cs[0]*0.28,ch=cs[1]*0.28,
           px=cx+between(-w*.3,w*.3),py=cy+(ty<0?-1:1)*(h*.5+ch*.5+6);
       if(px-cw/2>box.x0&&px+cw/2<box.x1&&py-ch/2>box.y0&&py+ch/2<box.y1){
-        var i3=mk(cf,"chip");i3.style.width=cw+"px";i3.style.left=(px-cw/2)+"px";i3.style.top=(py-ch/2)+"px";i3.style.transform="rotate("+Math.round(between(-40,40))+"deg)";page.appendChild(i3)}}
+        var i3=mk(cf,"chip",py-ch/2>vh*1.05);i3.style.width=cw+"px";i3.style.left=(px-cw/2)+"px";i3.style.top=(py-ch/2)+"px";i3.style.transform="rotate("+Math.round(between(-40,40))+"deg)";page.appendChild(i3)}}
     items.push({k:"d",x1:cx-w/2,y1:cy,x2:cx+w/2,y2:cy,T:h});
     return}
 }
@@ -154,9 +157,11 @@ function build(){
 document.querySelectorAll(".sheet[data-tape]").forEach(function(sh){
   sh.getAttribute("data-tape").split(";").forEach(function(t){
     var q=t.split(":");if(q.length<5)return;
-    var im=new Image();im.src=BASE+"style/deko/tape_"+q[0].replace("-","_")+".webp";im.alt="";im.className="tape";im.setAttribute("aria-hidden","true");
+    var tn="tape_"+q[0].replace("-","_"),tsz=size(tn),ys=q[2];
+    var im=new Image();im.src=BASE+"style/deko/"+tn+".webp";im.width=tsz[0];im.height=tsz[1];im.alt="";im.className="tape";im.decoding="async";im.setAttribute("aria-hidden","true");
+    if(ys.charAt(0)==="b")im.loading="lazy";
     var st=im.style;st.width=q[3]+"px";st.transform="rotate("+q[4]+"deg)";
-    var xs=q[1],ys=q[2];
+    var xs=q[1];
     if(xs.charAt(0)==="r"){st.right=xs.slice(1)+"px"}else if(xs==="c"){st.left="50%";st.marginLeft=(-q[3]/2)+"px"}else st.left=xs+"px";
     if(ys.charAt(0)==="b"){st.bottom=ys.slice(1)+"px"}else st.top=ys+"px";
     sh.appendChild(im);
