@@ -6,8 +6,11 @@ var SZ={"A_shaving_big":[238,240],"A_shaving_big_green":[238,240],"A_shaving_big
 
 /* ---------- Mail ohne Klartext im HTML ---------- */
 document.querySelectorAll("a.mail").forEach(function(a){
-  var u=a.getAttribute("data-u"),d=a.getAttribute("data-d");if(!u||!d)return;
-  var m=u+"@"+d;a.href="mailto:"+m;if(!a.getAttribute("data-keep"))a.textContent=m;
+  var h=a.getAttribute("data-m"),m="";
+  if(h){for(var i=0;i<h.length;i+=2)m+=String.fromCharCode(parseInt(h.slice(i,i+2),16)^0x5a)}
+  else{var u=a.getAttribute("data-u"),d=a.getAttribute("data-d");if(u&&d)m=u+String.fromCharCode(64)+d}
+  if(!m)return;
+  a.href="mailto:"+m;if(!a.getAttribute("data-keep"))a.textContent=m;
 });
 
 /* ---------- Dekoration ---------- */
