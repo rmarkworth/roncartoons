@@ -249,6 +249,7 @@ figure.shot figcaption{font-size:15px;line-height:1.45;color:var(--muted);margin
 .ytc-b{display:block;width:100%;height:100%;aspect-ratio:3/1;object-fit:cover;box-shadow:none}
 .ytc-t{position:relative;display:flex;flex-direction:column;justify-content:center;padding:12px 18px 12px 20px;min-width:0}
 .ytc-l{display:block;min-width:0}
+.ytc-rosa{background:#f7dcdd}.ytc-rosa .ytc-b{object-fit:contain}
 h2.ytc-h{margin:0 0 8px;font-size:inherit}
 .kls{list-style:none;margin:0;padding:0;display:grid;justify-items:start;gap:7px;min-width:0}
 .kls li{margin:0;max-width:100%}
